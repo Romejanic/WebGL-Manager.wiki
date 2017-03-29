@@ -1,0 +1,31 @@
+To create a context with WebGL Manager, the first step is to create a canvas element in the DOM. This is declared with a width and height.
+
+    <canvas id="webgl-canvas" width="640" height="480"></canvas>
+
+The ID is optional, however, if one is not declared, the first canvas on the page will be used to create the context. As such, the ID **should** be used. If you would like to change the ID (for instance, creating multiple contexts), you can change the ID in the WebGL manager settings, like this:
+
+    webgl.settings.canvasID = "example-id";
+
+After this is set, WebGL Manager will search for a canvas with the specified ID:
+
+    <canvas **id="example-id"** width="640" height="480"></canvas>
+
+Optionally, you can tell WebGL manager which version of WebGL to use. This is set by the canvas element in the DOM, not the Javascript. To set the version, add the webgl-version attribute to the canvas element:
+
+    <canvas id="webgl-canvas" width="640" height="480" **webgl-version="2"**></canvas>
+
+As of March 2017, the only valid version you can specify is "2".
+
+To create the context, you must call the webgl.createContext() function from your initialisation code. This will return the WebGL context, attached to the canvas specified above. If you do not wish to store the context as a variable, you can access all contexts through the
+
+    webgl.activeContexts
+
+array. The current primary context can be accessed through
+
+    webgl.primaryContext
+
+If there is no primary context, it will be assigned to the webgl.primaryContext variable. To set the primary context, call the
+
+    context.makePrimary()
+
+function.
