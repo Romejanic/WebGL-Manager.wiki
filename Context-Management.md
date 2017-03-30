@@ -29,3 +29,19 @@ array. The current primary context can be accessed through
 If there is no primary context, it will be assigned to the webgl.primaryContext variable. To set the primary context, call the following function to make it the primary context.
 
     context.makePrimary()
+
+Here is an example of a context created with WebGL manager:
+
+    <canvas id="my-canvas" width="300" height="500" webgl-version="2"> <!-- declare the canvas -->
+    <script>
+    var gl;
+    function init() {
+        webgl.settings.canvasID = "my-canvas"; // make WebGL Manager look for this canvas
+        gl = webgl.createContext(); // create the context and store it in gl
+
+        // we can now use the context like normal!
+        gl.clearColor(0.4, 0.6, 0.9, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    init();
+    </script>
