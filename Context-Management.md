@@ -32,7 +32,8 @@ If there is no primary context, it will be assigned to the webgl.primaryContext 
 
 Here is an example of a context created with WebGL manager:
 
-    <canvas id="my-canvas" width="300" height="500" webgl-version="2"> <!-- declare the canvas -->
+    <!-- declare the canvas -->
+    <canvas id="my-canvas" width="500" height="300" webgl-version="2"></canvas>
     <script>
     var gl;
     function init() {
