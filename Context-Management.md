@@ -15,7 +15,7 @@ Optionally, you can tell WebGL manager which version of WebGL to use. This is se
 
     <canvas id="webgl-canvas" width="640" height="480" webgl-version="2"></canvas>
 
-As of March 2017, the only valid version you can specify is "2".
+If no version is specified, it will fall back onto WebGL 1. As of March 2017, the only valid version you can specify is "2".
 
 # Step 2: Creating the context
 To create the context, you must call the `webgl.createContext()` function from your initialisation code. It will attempt to use the core WebGL context, however, if this is not possible, it will fallback on the experimental context. This function will return the WebGL context, attached to the canvas specified above. If you do not wish to store the context as a variable, you can access all contexts through the
@@ -46,3 +46,14 @@ Here is an example of a context created with WebGL manager:
     }
     init();
     </script>
+
+### Error Handling
+If an error is encountered during this process and a context cannot be found or created, WebGL Manager will show an alert to the user, and prompt them to visit [get.webgl.org](https://get.webgl.org/) to test if their browser supports WebGL. If you do not want WebGL manager to show alerts, you can disable this in the WebGL Manager settings:
+
+    webgl.settings.showCanvasErrorAlerts = false;
+
+If the user decides to visit the site, it will open in a new tab. If you would instead like it to replace the current page, you can change this in the WebGL Manager settings:
+
+    webgl.settings.openLinksInNewTab = false;
+
+After setting this, any other links opened by WebGL Manager will replace the current page.
